@@ -1,5 +1,7 @@
 package com.youtube.javapuzzle.config;
 
+import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.info.Info;
 import org.springdoc.core.models.GroupedOpenApi;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -14,5 +16,13 @@ public class MasterSwaggerConfig {
                 .build();
     }
 
+    @Bean
+    public OpenAPI masterApiInfo() {
+        return new OpenAPI()
+                .info(new Info()
+                        .title("API Master-Service")
+                        .description("API documentation for Master-Service")
+                        .version("v1.0.0"));
+    }
 
 }
