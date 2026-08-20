@@ -1,0 +1,15 @@
+FROM maven:3.9-eclipse-temurin-20 AS build
+WORKDIR /app
+COPY pom.xml .
+COPY master-service/pom.xml master-service/pom.xml
+COPY slave-service/pom.xml slave-service/pom.xml
+RUN mvn -B dependency:go-offline
+
+COPY slave-service/src slave-service/src
+RUN mvn -B -pl slave-service -am package -DskipTests
+
+FROM eclipse-temurin:20-jre
+WORKDIR /app
+COPY --from=build /app/slave-service/target/slave-service-*.jar app.jar
+EXPOSE 9081
+ENTRYPOINT ["java", "-jar", "app.jar"]

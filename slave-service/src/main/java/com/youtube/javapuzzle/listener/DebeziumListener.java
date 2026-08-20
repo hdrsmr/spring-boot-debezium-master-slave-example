@@ -66,11 +66,13 @@ public class DebeziumListener {
 
     @PostConstruct
     private void start() {
+        log.info("DBZIUM Engine START==>");
         this.executor.execute(debeziumEngine);
     }
 
     @PreDestroy
     private void stop() throws IOException {
+        log.info("DBZIUM Engine STOP==>");
         if (Objects.nonNull(this.debeziumEngine)) {
             this.debeziumEngine.close();
         }
