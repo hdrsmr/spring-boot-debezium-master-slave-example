@@ -12,4 +12,4 @@ FROM eclipse-temurin:20-jre
 WORKDIR /app
 COPY --from=build /app/slave-service/target/slave-service-*.jar app.jar
 EXPOSE 9081
-ENTRYPOINT ["java", "-jar", "app.jar"]
+ENTRYPOINT ["java", "-Dlogging.level.root=INFO", "-jar", "app.jar"]

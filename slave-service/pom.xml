@@ -50,5 +50,10 @@
             <version>1.4.2.Final</version> <!-- Use the same version as mapstruct -->
             <scope>provided</scope>
         </dependency>
+        <!-- Kafka -->
+        <dependency>
+            <groupId>org.springframework.kafka</groupId>
+            <artifactId>spring-kafka</artifactId>
+        </dependency>
     </dependencies>
 </project>
